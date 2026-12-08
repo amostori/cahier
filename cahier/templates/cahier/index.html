@@ -14,36 +14,36 @@
   {% csrf_token %}
   {{ form.non_field_errors }}
   {{ form.french.errors }}
-  <input name="french" lang="fr" required maxlength="500" placeholder="French sentence" aria-label="French sentence" value="{{ form.french.value|default:'' }}">
+  <input name="french" lang="fr" required maxlength="500" placeholder="Zdanie francuskie" aria-label="French sentence" value="{{ form.french.value|default:'' }}">
   {{ form.meaning.errors }}
-  <input name="meaning" maxlength="500" placeholder="What it means" aria-label="What it means" value="{{ form.meaning.value|default:'' }}">
-  <button class="main">Add sentence</button>
+  <input name="meaning" maxlength="500" placeholder="Tłumaczenie" aria-label="What it means" value="{{ form.meaning.value|default:'' }}">
+  <button class="main">Dodaj zdanie</button>
 </form>
 <div class="bar">
-  <span>{{ sentences|length }} sentence{{ sentences|length|pluralize }}</span>
-  {% if practise %}<a href="{% url 'index' %}">Show all</a>{% else %}<a href="?practise=1">Practise</a>{% endif %}
+  <span>Ilość zdań: {{ sentences|length }}</span>
+  {% if practise %}<a href="{% url 'index' %}">Pokaż wszystkie</a>{% else %}<a href="?practise=1">Ćwicz</a>{% endif %}
 </div>
 <ul>
 {% for s in sentences %}
   <li>
     <p class="fr" lang="fr">{{ s.french }}</p>
     {% if s.meaning %}
-      {% if practise %}<details><summary>Show meaning</summary><p>{{ s.meaning }}</p></details>
+      {% if practise %}<details><summary>Pokaż znaczenie</summary><p>{{ s.meaning }}</p></details>
       {% else %}<p>{{ s.meaning }}</p>{% endif %}
     {% endif %}
     <div class="actions">
-      <button type="button" data-say="{{ s.french }}">Listen</button>
+      <button type="button" data-say="{{ s.french }}">Słuchaj</button>
       <details>
-        <summary>Delete</summary>
+        <summary>Usuń</summary>
         <form method="post" action="{% url 'delete' s.pk %}">
           {% csrf_token %}
-          <button>Yes, delete it</button>
+          <button>Tak, usuń</button>
         </form>
       </details>
     </div>
   </li>
 {% empty %}
-  <li>Add your first sentence above.</li>
+  <li>Dodaj swoje pierwsze zdanie powyżej.</li>
 {% endfor %}
 </ul>
 </main>

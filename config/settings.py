@@ -7,8 +7,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Local defaults. In production set DJANGO_DEBUG=0 and the other variables.
 DEBUG = config("DJANGO_DEBUG", default=False, cast=bool)
 SECRET_KEY = config("DJANGO_SECRET_KEY")
-ALLOWED_HOSTS = ['francemonamour.pl', 'localhost', '127.0.0.1']
-CSRF_TRUSTED_ORIGINS = ['https://francemonamour.pl',]
+ALLOWED_HOSTS = ['web-production-d7cfa9b0.up.railway.app', 'francemonamour.pl', 'localhost', '127.0.0.1']
+CSRF_TRUSTED_ORIGINS = ['https://francemonamour.pl', 'https://web-production-d7cfa9b0.up.railway.app']
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",

@@ -1,0 +1,52 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cahier de français</title>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@100..400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'cahier/style.css' %}">
+</head>
+<body>
+<main>
+<h1 lang="fr">Mon cahier de français</h1>
+<form method="post" action="{% url 'index' %}">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {{ form.french.errors }}
+  <input name="french" lang="fr" required maxlength="500" placeholder="French sentence" aria-label="French sentence" value="{{ form.french.value|default:'' }}">
+  {{ form.meaning.errors }}
+  <input name="meaning" maxlength="500" placeholder="What it means" aria-label="What it means" value="{{ form.meaning.value|default:'' }}">
+  <button class="main">Add sentence</button>
+</form>
+<div class="bar">
+  <span>{{ sentences|length }} sentence{{ sentences|length|pluralize }}</span>
+  {% if practise %}<a href="{% url 'index' %}">Show all</a>{% else %}<a href="?practise=1">Practise</a>{% endif %}
+</div>
+<ul>
+{% for s in sentences %}
+  <li>
+    <p class="fr" lang="fr">{{ s.french }}</p>
+    {% if s.meaning %}
+      {% if practise %}<details><summary>Show meaning</summary><p>{{ s.meaning }}</p></details>
+      {% else %}<p>{{ s.meaning }}</p>{% endif %}
+    {% endif %}
+    <div class="actions">
+      <button type="button" data-say="{{ s.french }}">Listen</button>
+      <details>
+        <summary>Delete</summary>
+        <form method="post" action="{% url 'delete' s.pk %}">
+          {% csrf_token %}
+          <button>Yes, delete it</button>
+        </form>
+      </details>
+    </div>
+  </li>
+{% empty %}
+  <li>Add your first sentence above.</li>
+{% endfor %}
+</ul>
+</main>
+<script src="{% static 'cahier/speak.js' %}"></script>
+</body>
+</html>

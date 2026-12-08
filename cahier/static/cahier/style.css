@@ -1,0 +1,28 @@
+:root{--paper:#fdfdff;--rule:#dcd9f2;--ink:#1d2a8a;--text:#222438;--red:#d6334c;--field:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#171a2b;--rule:#2b3050;--ink:#aeb9ff;--text:#e8e9f5;--red:#ff7186;--field:#20243a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#171a2b;--rule:#2b3050;--ink:#aeb9ff;--text:#e8e9f5;--red:#ff7186;--field:#20243a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+main{max-width:44rem;margin-left:max(1rem,calc(50% - 22rem));padding:2.5rem 1rem 4rem 1.5rem;border-left:2px solid var(--red);min-height:100vh}
+@media(min-width:46rem){main{margin-inline:auto}}
+h1,.fr{font-family:"Playwrite FR Moderne",cursive;color:var(--ink);font-weight:300}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.8;margin:0 0 1.5rem}
+form{display:grid;gap:.6rem;margin-bottom:2rem}
+input,button{font:inherit;border-radius:6px;border:1.5px solid var(--rule)}
+input{background:var(--field);color:var(--text);padding:.7rem .8rem;width:100%}
+button{background:var(--field);color:var(--ink);padding:.45rem .9rem;cursor:pointer}
+button.main{background:var(--ink);color:var(--paper);border-color:var(--ink);justify-self:start;font-weight:700}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+ul{list-style:none;padding:0}
+li{padding:1rem 0;border-bottom:2px solid var(--rule);overflow-wrap:anywhere}
+.fr{font-size:1.25rem;line-height:2;margin:0}
+.en{margin:.2rem 0 .6rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.actions button{font-size:.9rem}
+#status{color:var(--red);min-height:1.5em}
+a,summary{color:var(--ink);cursor:pointer}
+.actions{align-items:flex-start}
+.actions form{margin:.5rem 0 0}
+.errorlist{color:var(--red);margin:0}
